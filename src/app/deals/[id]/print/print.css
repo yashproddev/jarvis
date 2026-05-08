@@ -1,0 +1,415 @@
+/* Jarvis IC-Memo print stylesheet — Save as PDF from print dialog */
+
+:root { color-scheme: light; }
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+  @bottom-left { content: "CONFIDENTIAL — INTERNAL USE ONLY"; font-size: 8pt; color: #888; font-family: ui-monospace, monospace; letter-spacing: 0.08em; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #888; font-family: ui-monospace, monospace; }
+}
+
+@page :first {
+  @bottom-left { content: ""; }
+  @bottom-right { content: ""; }
+}
+
+body {
+  background: white !important;
+  color: #1a1a1a !important;
+  font-family: "Times New Roman", Georgia, serif !important;
+  background-image: none !important;
+}
+
+@media print {
+  aside { display: none !important; }
+  main { margin-left: 0 !important; }
+}
+
+.ic-doc {
+  background: white;
+  color: #1a1a1a;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0;
+  font-size: 11.5pt;
+  line-height: 1.5;
+}
+
+.page-break-before { page-break-before: always; }
+
+/* === COVER PAGE === */
+.ic-cover {
+  min-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 0 20px;
+  page-break-after: always;
+}
+
+.ic-cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px double #1a1a1a;
+  padding-bottom: 14px;
+}
+
+.ic-firm {
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-family: Georgia, serif;
+}
+
+.ic-classification {
+  font-size: 8.5pt;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.18em;
+  color: #b91c1c;
+  border: 1px solid #b91c1c;
+  padding: 4px 8px;
+}
+
+.ic-cover-body { flex: 1; padding-top: 60px; }
+
+.ic-cover-eyebrow {
+  font-size: 9.5pt;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.ic-cover-title {
+  font-size: 38pt;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+  font-family: Georgia, serif;
+}
+
+.ic-cover-subtitle {
+  font-size: 13pt;
+  color: #333;
+  font-style: italic;
+  margin-bottom: 28px;
+  max-width: 90%;
+}
+
+.ic-cover-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  padding: 14px 0;
+  margin-bottom: 36px;
+}
+.ic-cover-meta div { font-size: 10.5pt; }
+.ic-cover-meta span {
+  display: block;
+  font-size: 8.5pt;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #888;
+  margin-bottom: 3px;
+}
+
+.ic-cover-verdict-block {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.ic-cover-verdict {
+  border: 3px solid;
+  padding: 18px 26px;
+  text-align: center;
+  min-width: 170px;
+}
+.ic-cover-verdict .lbl { font-size: 8.5pt; font-family: ui-monospace, monospace; letter-spacing: 0.18em; opacity: 0.7; }
+.ic-cover-verdict .val { font-size: 32pt; font-weight: 800; line-height: 1; margin: 6px 0; font-family: Georgia, serif; }
+.ic-cover-verdict .sub { font-size: 8.5pt; font-family: ui-monospace, monospace; letter-spacing: 0.1em; color: #666; }
+
+.ic-cover-thesis {
+  flex: 1;
+  background: #f7f7f5;
+  border-left: 3px solid #1a1a1a;
+  padding: 14px 18px;
+  font-size: 11pt;
+  font-style: italic;
+}
+.ic-cover-thesis .lbl { font-size: 8.5pt; font-family: ui-monospace, monospace; letter-spacing: 0.18em; color: #555; margin-bottom: 6px; font-style: normal; }
+
+.ic-cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid #ccc;
+  padding-top: 14px;
+  font-size: 9.5pt;
+}
+.ic-meta-row { margin: 3px 0; }
+.ic-meta-row span {
+  display: inline-block;
+  width: 110px;
+  font-family: ui-monospace, monospace;
+  font-size: 8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.ic-watermark {
+  font-family: ui-monospace, monospace;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #b91c1c;
+  border: 2px solid #b91c1c;
+  padding: 8px 14px;
+  transform: rotate(-2deg);
+  opacity: 0.85;
+}
+
+/* === TOC === */
+.ic-toc-list {
+  font-size: 12pt;
+  line-height: 2;
+  padding-left: 30px;
+}
+.ic-toc-list li { padding-left: 10px; }
+
+/* === SECTIONS === */
+.ic-section {
+  margin-bottom: 22px;
+  page-break-inside: avoid;
+}
+
+.ic-section-title {
+  font-size: 16pt;
+  font-weight: 700;
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 6px;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+  font-family: Georgia, serif;
+}
+.ic-section-title .num {
+  display: inline-block;
+  width: 36px;
+  font-family: ui-monospace, monospace;
+  font-size: 11pt;
+  color: #888;
+  vertical-align: middle;
+}
+
+.ic-h4 {
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  font-family: Georgia, serif;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+
+.ic-p {
+  margin: 0 0 8px;
+  font-size: 10.5pt;
+  line-height: 1.6;
+}
+.ic-p .lbl { font-weight: 700; }
+
+/* === TABLES === */
+.ic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+  margin: 6px 0 10px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+.ic-table.compact { font-size: 9.5pt; }
+.ic-table.kv td:first-child { font-family: ui-monospace, monospace; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: #555; width: 200px; }
+
+.ic-table th {
+  text-align: left;
+  font-weight: 700;
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #555;
+  border-bottom: 1.5px solid #1a1a1a;
+  padding: 5px 6px;
+  background: #fafafa;
+}
+
+.ic-table td {
+  padding: 6px 7px;
+  border-bottom: 1px solid #e5e5e5;
+  vertical-align: top;
+}
+
+.ic-table .strong { font-weight: 700; }
+.ic-table .muted { color: #555; }
+.ic-table .small { font-size: 9pt; }
+.ic-table .w-44 { width: 180px; }
+.ic-table .w-32 { width: 130px; }
+.ic-table .w-24 { width: 100px; }
+.ic-table .cite-col { width: 50px; font-family: ui-monospace, monospace; font-size: 9pt; color: #2563eb; }
+
+.bucket {
+  display: inline-block;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: ui-monospace, monospace;
+}
+.b-high { background: #d1fae5; color: #065f46; }
+.b-high-medium { background: #ecfccb; color: #3f6212; }
+.b-medium { background: #fef3c7; color: #92400e; }
+.b-medium-low { background: #ffedd5; color: #9a3412; }
+.b-low { background: #fee2e2; color: #991b1b; }
+
+.status {
+  display: inline-block;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: ui-monospace, monospace;
+}
+.status-verified { background: #d1fae5; color: #065f46; }
+.status-partially-verified { background: #ecfccb; color: #3f6212; }
+.status-unverified { background: #f3f4f6; color: #4b5563; }
+.status-contradicted { background: #fee2e2; color: #991b1b; }
+.status-inflated { background: #fef3c7; color: #92400e; }
+.sev-critical { background: #fee2e2; color: #991b1b; }
+.sev-high { background: #ffedd5; color: #9a3412; }
+.sev-medium { background: #fef3c7; color: #92400e; }
+.sev-low { background: #f3f4f6; color: #4b5563; }
+
+/* === LISTS === */
+.bullets { margin: 0; padding: 0 0 0 20px; font-size: 10.5pt; line-height: 1.55; }
+.bullets li { margin-bottom: 5px; }
+.bullets.compact { font-size: 9.5pt; }
+.bullets.compact li { margin-bottom: 3px; }
+
+.ic-ol { margin: 0; padding: 0 0 0 20px; font-size: 10.5pt; }
+.ic-ol li { margin-bottom: 8px; }
+
+.signals { margin: 4px 0 0; padding: 0; list-style: none; font-size: 9.5pt; line-height: 1.5; }
+.sig-positive { color: #065f46; }
+.sig-negative { color: #991b1b; }
+.sig-neutral { color: #555; }
+
+/* === MISC === */
+.ic-flags {
+  border: 1.5px solid #d97706;
+  background: #fef3c7;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+  font-size: 10pt;
+  border-radius: 4px;
+}
+.ic-flags ul { margin: 4px 0 0 18px; padding: 0; }
+
+.ic-thesis-box {
+  background: #f7f7f5;
+  border-left: 4px solid #1a1a1a;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 11pt;
+  font-style: italic;
+}
+.ic-thesis-box .lbl { font-size: 8.5pt; font-family: ui-monospace, monospace; letter-spacing: 0.18em; color: #555; font-style: normal; margin-bottom: 4px; }
+.ic-thesis-box .body { font-style: italic; }
+
+.ic-founder { margin-bottom: 12px; }
+.ic-founder .strong { font-weight: 700; font-size: 11pt; }
+.ic-founder .muted { color: #555; }
+.ic-founder .small { font-size: 9.5pt; }
+
+.ic-rec-banner {
+  border: 2px solid;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.ic-rec-banner .lbl { font-size: 9pt; font-family: ui-monospace, monospace; letter-spacing: 0.2em; color: #555; }
+.ic-rec-banner .val { font-size: 22pt; font-weight: 800; font-family: Georgia, serif; }
+
+.ic-sig-block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+  padding-top: 18px;
+}
+.ic-sig .line {
+  border-top: 1px solid #1a1a1a;
+  margin-bottom: 6px;
+  height: 30px;
+}
+.ic-sig .lbl { font-size: 9.5pt; font-weight: 700; }
+.ic-sig .sub { font-size: 9pt; color: #666; font-family: ui-monospace, monospace; margin-top: 3px; }
+
+.ic-sources { font-size: 10pt; padding-left: 22px; }
+.ic-sources li { margin-bottom: 6px; }
+.ic-sources .muted { color: #555; }
+.ic-sources .small { font-size: 9pt; }
+
+.ic-footer {
+  margin-top: 30px;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+  text-align: center;
+  font-size: 8.5pt;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  color: #888;
+}
+
+/* === TEAR SHEET === */
+.ic-doc.tear { padding: 30px 0; page-break-after: avoid; }
+
+.ic-tear-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.ic-tear-title { font-size: 26pt; font-weight: 700; margin: 4px 0 4px; font-family: Georgia, serif; }
+.ic-cover-meta-inline { font-size: 9.5pt; font-family: ui-monospace, monospace; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+.tear-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.tear-h {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #555;
+  margin: 0 0 5px;
+  font-family: ui-monospace, monospace;
+}
+.tear-rec { border-top: 1px solid #ccc; padding-top: 10px; }
+
+.ic-rec-line { font-size: 12pt; margin-bottom: 6px; }
+.ic-rec-verdict { font-size: 16pt; font-weight: 800; letter-spacing: 0.04em; font-family: Georgia, serif; }
